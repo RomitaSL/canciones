@@ -20,8 +20,8 @@ public class Cancion {
     @Size(min = 5, message = "Debe tener al menos 5 caracteres de longitud.")
 	private String titulo;
 
-    @Size(min = 3, message = "Debe tener al menos 3 caracteres de longitud.")
-	private String artista;
+    //@Size(min = 3, message = "Debe tener al menos 3 caracteres de longitud.")
+	//private String artista;
 
     @Size(min = 3, message = "Debe tener al menos 3 caracteres de longitud.")
 
@@ -41,6 +41,11 @@ public class Cancion {
 	@UpdateTimestamp
 	@Column(name= "fecha_actualizacion")
 	private LocalDateTime fechaActualizacion;
+
+    //Modificación Artista
+    @ManyToOne
+    @JoinColumn(name = "id_artista")
+    private Artista artista;
 
     //Constructor vacío
     public Cancion(){
@@ -64,11 +69,12 @@ public class Cancion {
         this.titulo = titulo;
     }
 
-    public String getArtista() {
+    //Se modificaron los Getters y Setters
+    public Artista getArtista() {
         return artista;
     }
 
-    public void setArtista(String artista) {
+    public void setArtista(Artista artista) {
         this.artista = artista;
     }
 

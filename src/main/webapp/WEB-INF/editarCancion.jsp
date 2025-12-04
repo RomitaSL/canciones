@@ -3,7 +3,6 @@
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>  
 <%@ page isErrorPage="true" %>
 
-
 <!DOCTYPE html>
 <html>
     <head>
@@ -26,7 +25,14 @@
             
             <div>
                 <form:label path="artista">Artista:</form:label>
-                <form:input path="artista" type="text"/>
+                <select id="artista" name="artistaId">
+                    <c:forEach var="artista" items="${listaArtistas}">
+                    <option value="${artista.idArtista}" 
+                        ${artista.idArtista == cancion.artista.idArtista ? 'selected' : ''}>
+                        ${artista.nombre} ${artista.apellido}
+                    </option>
+                    </c:forEach>
+                </select>
                 <form:errors path="artista"/>
             </div>
             

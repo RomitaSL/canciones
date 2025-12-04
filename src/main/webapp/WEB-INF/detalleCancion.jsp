@@ -13,8 +13,8 @@
 <body>
 	<h1>${cancion.titulo}</h1>
     <ul class=detalle-lista>
-        <li>Artista: ${cancion.artista}</li>
-	    <li>Album: ${cancion.album}</li>
+        <li>Artista: ${cancion.artista.nombre} ${cancion.artista.apellido}</li>
+	    <li>Álbum: ${cancion.album}</li>
 	    <li>Genero: ${cancion.genero}</li>
 	    <li>Idioma: ${cancion.idioma}</li>
     </ul>
